@@ -67,3 +67,20 @@ Below is an example of a breaking change entry.
 ```
 
 The exclusions file must live side by side with the baseline file, and it should be named exceptions.net45.json and exceptions.netcore.json for full framework and core framework respectively.
+
+For removing an existing property, both the getter and the setter need to be added to the exceptions file. For instance, to remove `public IViewEngine ViewEngine { get; set; }`:
+
+```JSON
+[
+    {
+        "OldTypeId": "public class Microsoft.AspNetCore.Mvc.ViewComponentResult : Microsoft.AspNetCore.Mvc.ActionResult",
+        "OldMemberId": "public Microsoft.AspNetCore.Mvc.ViewEngines.IViewEngine get_ViewEngine()",
+        "Kind": "Removal"
+    },
+     {
+        "OldTypeId": "public class Microsoft.AspNetCore.Mvc.ViewComponentResult : Microsoft.AspNetCore.Mvc.ActionResult",
+        "OldMemberId": "public System.Void set_ViewEngine(Microsoft.AspNetCore.Mvc.ViewEngines.IViewEngine value)",
+        "Kind": "Removal"
+    }
+]
+```
