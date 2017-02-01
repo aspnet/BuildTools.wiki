@@ -26,6 +26,8 @@ Options:
   -h|--help                       Show help information
 ```
 
+Note: If your project uses KoreBuild you can also generate baselines automatically by setting the `APICHECK_GENERATE_BASELINE` environment variable to 1 and running build.cmd.
+
 ```
 Usage: .\Microsoft.AspNetCore.BuildTools.ApiCheck.exe compare [options]
 
