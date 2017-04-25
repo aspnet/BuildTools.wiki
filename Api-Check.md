@@ -41,7 +41,7 @@ Options:
 ```
 ## Adding exceptions
 
-When a breaking change is desired, an breakingchanges file can be used. This file contains a list of desired/known breaking changes in JSON format where each entry is a JSON object with the following properties:
+When a breaking change is desired, a breakingchanges file can be used. This file contains a list of desired/known breaking changes in JSON format where each entry is a JSON object with the following properties:
 * TypeId
 * MemberId
 * Kind
@@ -66,17 +66,21 @@ Below is an example of a breaking change entry.
 ```
 
 
-If your project KoreBuild then following are the conventions to find files to compare API.
+
+If your project uses KoreBuild then following conventions are used to find files to compare API.
+
 File name starts with 
-baseline - Json file for API listing of earlier version.
-breakingchanges - Json file for specify desired breaking changes.
+- baseline - Json file for API listing of earlier version.
+- breakingchanges - Json file to specify desired breaking changes.
+
 
 Above file names are appended by type of framework as following
-Full framework - append by netframework
-.NET core framework - append by netcore
+- Full framework - append by netframework
+- .NET core framework - append by netcore
 
-Sample file name for baseline on full framework - baseline.netframework.json
-Sample file name for breaking changes on .NET core framework - breakingchanges.netcore.json
+Example:
+- File name for baseline on full framework - baseline.netframework.json
+- File name for breaking changes on .NET core framework - breakingchanges.netcore.json
 
 For removing an existing property, both the getter and the setter need to be added to the exceptions file. For instance, to remove `public IViewEngine ViewEngine { get; set; }`:
 
