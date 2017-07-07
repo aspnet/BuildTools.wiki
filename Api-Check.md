@@ -39,6 +39,12 @@ Options:
   -epi|--exclude-public-internal  Exclude types on the .Internal namespace from the generated report
   -h|--help                       Show help information
 ```
+
+## Understanding Breaking Changes
+
+If you want to understand why/if something is a breaking change, the dotnet team has a good reference [here](https://github.com/dotnet/corefx/blob/master/Documentation/coding-guidelines/breaking-change-rules.md)
+
+
 ## Adding exceptions
 
 When a breaking change is desired, a breakingchanges file can be used. This file contains a list of desired/known breaking changes in JSON format where each entry is a JSON object with the following properties:
