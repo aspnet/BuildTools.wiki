@@ -86,7 +86,7 @@ This example demonstrates that:
 
 ## Implementation details
 
-Lineup's control the PackageReference version by generating an MSBuild targets file in $(MSBuildProjectExtensionsPath). Microsoft.Common.targets will automatically import from this lcoation. This is usually `obj/$(MSBuildProjectName).lineups.g.targets`.
+Lineup's control the PackageReference version by generating an MSBuild targets file in $(MSBuildProjectExtensionsPath). Microsoft.Common.targets will automatically import from this lcoation. This is usually `obj/$(MSBuildProjectName).nugetpolicy.g.targets`.
 
 The contents of the file look something like this.
 ```xml
