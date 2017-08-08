@@ -23,7 +23,9 @@ A lineup file **should** specify it's package type as "lineup". This will preven
 
 ## Using a lineup file
 
-Lineups can be specified in the MSBuild project file (\*.csproj) using the `<PackageLineup>` item group. A PackageLineup **must** also specify the _Version_ attribute
+They are specified using the `<PackageLineup>` item group. A PackageLineup **must** also specify the _Version_ attribute.
+
+In v1 of this design, lineup's are applied to an entire git repo, so they are specified in `repo.props`, not individual \*.csproj files. Enhancements in the future may allow for specifying PackageLineup's per project.
 
 When a solution is restored using KoreBuild, the versions from the lineup will be applied to any matching PackageReference element without a explicit Version attribute.
 
@@ -54,9 +56,15 @@ Lineups **must not** override the "Version" metadata on PackageReference's is al
 This lineup would have the following effect on this example csproj:
 
 ```xml
+<!-- build/repo.props -->
 <ItemGroup>
-   <PackageLineup Id="Example.Lineup" Version="1.0.0-build-001" />
+  <PackageLineup Include="Example.Lineup" Version="1.0.0-build-001" />
+</ItemGroup>
+```
 
+```xml
+<!-- src/MyProj.csproj -->
+<ItemGroup>
    <PackageReference Include="Newtonsoft.Json" />
    <PackageReference Include="Moq" Version="5.0.0" NoWarn="true" />
    <PackageReference Include="xunit" Version="2.3.0-beta2" />
