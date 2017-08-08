@@ -60,13 +60,13 @@ This lineup would have the following effect on this example csproj:
    <PackageReference Include="Newtonsoft.Json" />
    <PackageReference Include="Moq" Version="5.0.0" NoWarn="true" />
    <PackageReference Include="xunit" Version="2.3.0-beta2" />
-
 </ItemGroup>
 ```
 
 **Result**
+
 Package              | Effective version | Source of version
----------------------|----------------------------
+:-------------------:|:-----------------:|:---------------------------------:
 Newtonsoft.Json      | 9.0.1             | Example.Lineup
 xunit                | 2.3.0-beta2       | csproj file   --> produces warning
 Moq                  | 5.0.0             | csproj file   --> no warning
