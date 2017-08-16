@@ -29,7 +29,7 @@ In v1 of this design, lineup's are applied to an entire git repo, so they are sp
 
 When a solution is restored using KoreBuild, the versions from the lineup will be applied to any matching PackageReference element without a explicit Version attribute.
 
-Lineups **must not** override the "Version" metadata on PackageReference's is already specified unless "IsImplicitlyDefined" is "true". i.e. Lineups can also be used to manage "automatic" PackageReferences such as Microsoft.NETCore.App. However, when a Version is supplied in \*.csproj and a lineup, the build **should** produce a warning unless "NoWarn" is also true.
+Lineups **must not** override the "Version" metadata on PackageReference's is already specified unless "IsImplicitlyDefined" is "true". i.e. Lineups can also be used to manage "automatic" PackageReferences such as Microsoft.NETCore.App. However, when a Version is supplied in \*.csproj and a lineup, the build **should** produce a warning unless the metadata "AutoVersion" is set to false.
 
 ### Example lineup package
 
@@ -66,7 +66,7 @@ This lineup would have the following effect on this example csproj:
 <!-- src/MyProj.csproj -->
 <ItemGroup>
    <PackageReference Include="Newtonsoft.Json" />
-   <PackageReference Include="Moq" Version="5.0.0" NoWarn="true" />
+   <PackageReference Include="Moq" Version="5.0.0" AutoVersion="false" />
    <PackageReference Include="xunit" Version="2.3.0-beta2" />
 </ItemGroup>
 ```
