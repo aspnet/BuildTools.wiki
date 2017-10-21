@@ -1,7 +1,8 @@
+## Restrictions on PackageReference usage
+
 To manage the complexity of keeping PackageReference versions consistent within a repo and between multiple repos, KoreBuild will enforce the following patterns for using PackageReference.
 
-
-### 1. build/dependencies.props
+#### 1. build/dependencies.props
 
 Each repository should have this file, and it should look like this.
 
@@ -20,7 +21,39 @@ Each repository should have this file, and it should look like this.
 </Project>
 ```
 
-### 2. build/repo.props
+### 2. PackageReference's should use variables to set versions
+
+All .csproj files should set the version of a package reference like this:
+
+```xml
+<ItemGroup>
+  <PackageReference Include="Newtonsoft.Json" Version="$(NewtonsoftJsonPackageVersion)" />
+</ItemGroup>
+```
+
+#### Opt-out of restrictions
+
+To opt-out of these restrictions, projects should add this to the `build/repo.props` file in their repository.
+```xml
+<PropertyGroup>
+  <DisablePackageReferenceRestrictions>true</DisablePackageReferenceRestrictions>
+</PropertyGroup>
+```
+
+## Update tools
+
+KoreBuild includes tools to help you automatically update your files.
+
+#### Generating a dependencies.props file
+
+On an existing project, you can execute the following command:
+```
+build.cmd /t:GenerateDependenciesPropsFile
+```
+
+This will update csproj files and overwrite your build/dependencies.props file with variables.
+
+#### Updating dependencies.props
 
 KoreBuild can help you automatically update the `build/dependencies.props` file by using a lineup package.
 You can set the following in your project to specify where your project will search for new versions.
@@ -34,22 +67,7 @@ You can set the following in your project to specify where your project will sea
 </PropertyGroup>
 ```
 
-### 3. PackageReference's should use variables to set versions
-
-All .csproj files should set the version of a package reference like this:
-
-```xml
-<ItemGroup>
-  <PackageReference Include="Newtonsoft.Json" Version="$(NewtonsoftJsonPackageVersion)" />
-</ItemGroup>
+On command line, you can then execute
 ```
-
-
-### Opt-out of restrictions
-
-To opt-out of these restrictions, projects should add this to the `build/repo.props` file in their repository.
-```xml
-<PropertyGroup>
-  <DisablePackageReferenceRestrictions>true</DisablePackageReferenceRestrictions>
-</PropertyGroup>
+build.cmd /t:UpgradeDependencies
 ```
