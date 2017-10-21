@@ -1,6 +1,6 @@
 *Update:*
 
-We have decided to deprecate this approach in favor of https://github.com/aspnet/BuildTools/wiki/PackageReference-restrictions
+We have decided to deprecate this approach in favor of https://github.com/aspnet/BuildTools/wiki/PackageReference-management
 
 ------------------------------
 
