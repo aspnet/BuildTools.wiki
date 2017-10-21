@@ -20,7 +20,21 @@ Each repository should have this file, and it should look like this.
 </Project>
 ```
 
-### 2. PackageReference's should use variables to set versions
+### 2. build/repo.props
+
+KoreBuild can help you automatically update the `build/dependencies.props` file by using a lineup package.
+You can set the following in your project to specify where your project will search for new versions.
+
+```xml
+<PropertyGroup>
+  <LineupPackageId>Internal.AspNetCore.Universe.Lineup</LineupPackageId>
+  <!-- Optional, and can float -->
+  <LineupPackageVersion>2.1.0-*</LineupPackageVersion>
+  <LineupPackageRestoreSource>https://dotnet.myget.org/F/aspnetcore-dev/api/v3/index.json</LineupPackageRestoreSource>
+</PropertyGroup>
+```
+
+### 3. PackageReference's should use variables to set versions
 
 All .csproj files should set the version of a package reference like this:
 
