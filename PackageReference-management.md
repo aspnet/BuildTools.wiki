@@ -31,7 +31,7 @@ All .csproj files should set the version of a package reference like this:
 ```
 
 
-### Opt-out
+### Opt-out of restrictions
 
 To opt-out of these restrictions, projects should add this to the `build/repo.props` file in their repository.
 ```xml
