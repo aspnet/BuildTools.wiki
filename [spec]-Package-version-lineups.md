@@ -1,3 +1,9 @@
+*Update:*
+
+We have decided to deprecate this approach in favor of https://github.com/aspnet/BuildTools/wiki/PackageReference-restrictions
+
+------------------------------
+
 # Summary
 Package version lineups are a way to manage the versions of NuGet dependencies. This removes the requirement to add an explicit package version on all `<PackageReference>` nodes. Instead, a **lineup**, which contains a list of packages and versions, is used to generate the effective `<PackageReference>` version.
 
