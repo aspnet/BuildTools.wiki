@@ -14,6 +14,16 @@ This will update csproj files and overwrite your build/dependencies.props file w
 #### Updating dependencies.props
 
 KoreBuild can help you automatically update the `build/dependencies.props` file by using a lineup package.
+
+On command line, you can then execute
+```
+run.ps1 upgrade deps
+```
+
+This command requires you set a few properties so the command can download a remote package and use that as the source
+of version information. Most aspnetcore repos will set this in `build/repo.props`
+
+```
 You can set the following in your project to specify where your project will search for new versions.
 
 ```xml
@@ -23,11 +33,6 @@ You can set the following in your project to specify where your project will sea
   <LineupPackageVersion>2.1.0-*</LineupPackageVersion>
   <LineupPackageRestoreSource>https://dotnet.myget.org/F/aspnetcore-dev/api/v3/index.json</LineupPackageRestoreSource>
 </PropertyGroup>
-```
-
-On command line, you can then execute
-```
-run.ps1 upgrade deps
 ```
 
 ## Restrictions on PackageReference usage
