@@ -6,7 +6,7 @@ KoreBuild includes tools to help you automatically update your files.
 
 On an existing project, you can execute the following command:
 ```
-build.cmd /t:GenerateDependenciesPropsFile
+run.ps1 generate deps
 ```
 
 This will update csproj files and overwrite your build/dependencies.props file with variables.
@@ -27,7 +27,7 @@ You can set the following in your project to specify where your project will sea
 
 On command line, you can then execute
 ```
-build.cmd /t:UpgradeDependencies
+run.ps1 upgrade deps
 ```
 
 ## Restrictions on PackageReference usage
