@@ -1,3 +1,35 @@
+## Usage
+
+KoreBuild includes tools to help you automatically update your files.
+
+#### Generating a dependencies.props file
+
+On an existing project, you can execute the following command:
+```
+build.cmd /t:GenerateDependenciesPropsFile
+```
+
+This will update csproj files and overwrite your build/dependencies.props file with variables.
+
+#### Updating dependencies.props
+
+KoreBuild can help you automatically update the `build/dependencies.props` file by using a lineup package.
+You can set the following in your project to specify where your project will search for new versions.
+
+```xml
+<PropertyGroup>
+  <LineupPackageId>Internal.AspNetCore.Universe.Lineup</LineupPackageId>
+  <!-- Optional, and can float -->
+  <LineupPackageVersion>2.1.0-*</LineupPackageVersion>
+  <LineupPackageRestoreSource>https://dotnet.myget.org/F/aspnetcore-dev/api/v3/index.json</LineupPackageRestoreSource>
+</PropertyGroup>
+```
+
+On command line, you can then execute
+```
+build.cmd /t:UpgradeDependencies
+```
+
 ## Restrictions on PackageReference usage
 
 To manage the complexity of keeping PackageReference versions consistent within a repo and between multiple repos, KoreBuild will enforce the following patterns for using PackageReference.
@@ -38,36 +70,4 @@ To opt-out of these restrictions, projects should add this to the `build/repo.pr
 <PropertyGroup>
   <DisablePackageReferenceRestrictions>true</DisablePackageReferenceRestrictions>
 </PropertyGroup>
-```
-
-## Update tools
-
-KoreBuild includes tools to help you automatically update your files.
-
-#### Generating a dependencies.props file
-
-On an existing project, you can execute the following command:
-```
-build.cmd /t:GenerateDependenciesPropsFile
-```
-
-This will update csproj files and overwrite your build/dependencies.props file with variables.
-
-#### Updating dependencies.props
-
-KoreBuild can help you automatically update the `build/dependencies.props` file by using a lineup package.
-You can set the following in your project to specify where your project will search for new versions.
-
-```xml
-<PropertyGroup>
-  <LineupPackageId>Internal.AspNetCore.Universe.Lineup</LineupPackageId>
-  <!-- Optional, and can float -->
-  <LineupPackageVersion>2.1.0-*</LineupPackageVersion>
-  <LineupPackageRestoreSource>https://dotnet.myget.org/F/aspnetcore-dev/api/v3/index.json</LineupPackageRestoreSource>
-</PropertyGroup>
-```
-
-On command line, you can then execute
-```
-build.cmd /t:UpgradeDependencies
 ```
