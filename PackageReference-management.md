@@ -23,9 +23,6 @@ run.ps1 upgrade deps
 This command requires you set a few properties so the command can download a remote package and use that as the source
 of version information. Most aspnetcore repos will set this in `build/repo.props`
 
-```
-You can set the following in your project to specify where your project will search for new versions.
-
 ```xml
 <PropertyGroup>
   <LineupPackageId>Internal.AspNetCore.Universe.Lineup</LineupPackageId>
