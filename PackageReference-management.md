@@ -13,7 +13,7 @@ This will update csproj files and overwrite your build/dependencies.props file w
 
 #### Updating dependencies.props
 
-KoreBuild can help you automatically update the `build/dependencies.props` file by using a lineup package.
+KoreBuild can help you automatically update the `build/dependencies.props` file in your repo by using a lineup package.
 
 On command line, you can then execute
 ```
@@ -31,6 +31,8 @@ of version information. Most aspnetcore repos will set this in `build/repo.props
   <LineupPackageRestoreSource>https://dotnet.myget.org/F/aspnetcore-dev/api/v3/index.json</LineupPackageRestoreSource>
 </PropertyGroup>
 ```
+
+The lineup package itself contains a file that lists all version, and is itself also packaged under `build/dependencies.props`. The `upgrade deps` command will update any matching variables from the lineup package in the local copy of build/dependencies.props.
 
 ## Restrictions on PackageReference usage
 
