@@ -1,6 +1,8 @@
 Api check documentation
 ======================
 
+For instructions on how to run API Check in Korebuild look at [KoreBuild](https://github.com/aspnet/BuildTools/blob/dev/docs/KoreBuild.md)
+
 * [Basics](#basics)
 * [Adding exceptions](#apicheck-exceptions)
 
